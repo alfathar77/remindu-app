@@ -11,11 +11,15 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "RemindU — Prototipe",
-    template: "%s · RemindU Prototipe",
+    default: "RemindU — MVP",
+    template: "%s · RemindU MVP",
   },
   description:
-    "Prototipe aplikasi e-learning mahasiswa Universitas Bakrie dengan pengingat tugas. Data simulasi, bukan portal resmi kampus.",
+    "MVP aplikasi e-learning mahasiswa Universitas Bakrie dengan pengingat tugas. Data simulasi, bukan portal resmi kampus.",
+  icons: {
+    icon: [{ url: "/Bakrie%20University.png", type: "image/png" }],
+    apple: [{ url: "/Bakrie%20University.png", type: "image/png" }],
+  },
   robots: { index: false, follow: false },
 };
 

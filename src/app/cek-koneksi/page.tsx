@@ -38,7 +38,7 @@ export default function CekKoneksiPage() {
 
       <footer className="border-t border-garis bg-white/70">
         <p className="mx-auto w-full max-w-5xl px-4 py-4 text-xs leading-relaxed text-tinta-lembut sm:px-6">
-          <strong className="font-semibold text-tinta">RemindU Prototipe</strong>{" "}
+          <strong className="font-semibold text-tinta">RemindU MVP</strong>{" "}
           — data simulasi untuk tugas kuliah, bukan portal resmi Universitas
           Bakrie.
         </p>

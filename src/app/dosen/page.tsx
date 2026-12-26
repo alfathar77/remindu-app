@@ -18,6 +18,7 @@ import {
 } from "@/lib/waktu";
 
 import { FormTerbitkanTugas } from "./form-terbitkan-tugas";
+import { TombolPicuPengingat } from "./tombol-picu-pengingat";
 
 export const metadata = {
   title: "Ruang Dosen",
@@ -104,7 +105,7 @@ async function IsiDosen({
     <div className="space-y-7">
       <header className="max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-bakrie-primer">
-          Ruang dosen · Prototipe
+          Ruang dosen · MVP
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-tinta sm:text-3xl">
           Terbitkan Tugas
@@ -136,6 +137,32 @@ async function IsiDosen({
           dashboard mahasiswa kelas tersebut.
         </div>
       ) : null}
+
+      <section
+        aria-labelledby="judul-picu-pengingat"
+        className="rounded-kartu border border-garis border-l-4 border-l-modul-kuning bg-white p-5 shadow-kartu sm:p-6"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <h2
+            id="judul-picu-pengingat"
+            className="text-base font-bold text-tinta"
+          >
+            Pengingat otomatis H-3/H-1
+          </h2>
+          <span className="inline-flex items-center rounded-kontrol border border-modul-kuning/80 bg-modul-kuning/20 px-2 py-0.5 text-xs font-bold leading-5 text-tinta">
+            Alat demo
+          </span>
+        </div>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-tinta-lembut">
+          Cron Vercel Hobby hanya berjalan sekali sehari (08.00 WIB). Tombol di
+          bawah menjalankan satu siklus pengingat yang sama untuk seluruh
+          mahasiswa tanpa menunggu cron, termasuk antrean pengiriman Telegram.
+          Aman diklik berulang karena siklusnya idempoten.
+        </p>
+        <div className="mt-4">
+          <TombolPicuPengingat />
+        </div>
+      </section>
 
       <section
         aria-labelledby="judul-terbitkan-tugas"

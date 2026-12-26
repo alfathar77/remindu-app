@@ -1,11 +1,13 @@
 import Link from "next/link";
 
+import { LogoBakrie } from "@/components/LogoBakrie";
+
 export const metadata = {
   title: {
-    absolute: "RemindU — Pengingat Tugas Mahasiswa (Prototipe)",
+    absolute: "RemindU — Pengingat Tugas Mahasiswa (MVP)",
   },
   description:
-    "RemindU membantu mahasiswa memantau tenggat tugas, menerima pengingat H-3 dan H-1, serta mengumpulkan tugas. Prototipe dengan data simulasi.",
+    "RemindU membantu mahasiswa memantau tenggat tugas, menerima pengingat H-3 dan H-1, serta mengumpulkan tugas. MVP dengan data simulasi.",
 };
 
 const FITUR = [
@@ -63,12 +65,7 @@ export default function Home() {
       <header className="border-b-4 border-bakrie-primer-gelap bg-bakrie-primer text-white">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-kartu bg-white text-xl font-extrabold leading-none text-bakrie-primer"
-            >
-              R
-            </span>
+            <LogoBakrie />
             <div className="min-w-0 leading-tight">
               <p className="text-xl font-bold tracking-tight">RemindU</p>
               <p className="hidden text-xs text-white/85 sm:block">
@@ -78,7 +75,7 @@ export default function Home() {
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <span className="rounded-kontrol border border-white/50 bg-white/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
-              Prototipe
+              MVP
             </span>
             <Link
               href="/login"
@@ -105,13 +102,13 @@ export default function Home() {
           <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
             <div>
               <p className="inline-flex items-center rounded-kontrol border border-modul-kuning/70 bg-modul-kuning/15 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-modul-kuning">
-                Prototipe · Data simulasi
+                MVP · Data simulasi
               </p>
               <h1 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 Kumpulkan tugas tepat waktu, tenggat tidak lagi terlewat.
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-                RemindU adalah prototipe aplikasi e-learning mahasiswa:
+                RemindU adalah MVP aplikasi e-learning mahasiswa:
                 pengingat tugas otomatis H-3 dan H-1, pengumpulan tugas dari
                 halaman detail, integrasi Telegram, dan ruang dosen untuk
                 menerbitkan tugas ke kelas.
@@ -243,7 +240,7 @@ export default function Home() {
                 id="judul-cara-kerja"
                 className="mt-1 text-2xl font-bold tracking-tight text-tinta sm:text-3xl"
               >
-                Tiga langkah mencoba prototipe
+                Tiga langkah mencoba MVP
               </h2>
               <ol className="mt-6 space-y-4">
                 {LANGKAH.map((langkah) => (
@@ -354,7 +351,7 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-5 text-xs leading-relaxed text-tinta-lembut sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <strong className="font-semibold text-tinta">
-              RemindU Prototipe
+              RemindU MVP
             </strong>{" "}
             — data simulasi untuk tugas kuliah.
           </p>

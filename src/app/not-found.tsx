@@ -1,17 +1,14 @@
 import Link from "next/link";
 
+import { LogoBakrie } from "@/components/LogoBakrie";
+
 /** Halaman 404 umum untuk alamat yang tidak dikenali. */
 export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col bg-bakrie-latar">
       <header className="border-b-4 border-bakrie-primer-gelap bg-bakrie-primer text-white">
         <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
-          <span
-            aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-kartu bg-white text-lg font-extrabold leading-none text-bakrie-primer"
-          >
-            R
-          </span>
+          <LogoBakrie />
           <div className="min-w-0 leading-tight">
             <p className="text-lg font-bold tracking-tight">RemindU</p>
             <p className="hidden text-xs text-white/85 sm:block">
@@ -19,7 +16,7 @@ export default function NotFound() {
             </p>
           </div>
           <span className="ml-auto shrink-0 rounded-kontrol border border-white/50 bg-white/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
-            Prototipe
+            MVP
           </span>
         </div>
       </header>
@@ -33,7 +30,7 @@ export default function NotFound() {
             Halaman tidak ditemukan
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-tinta-lembut sm:text-base">
-            Alamat yang Anda buka tidak tersedia di RemindU Prototipe. Periksa
+            Alamat yang Anda buka tidak tersedia di RemindU MVP. Periksa
             kembali tautan, lalu kembali ke ruang mahasiswa atau halaman masuk.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">

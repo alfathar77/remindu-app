@@ -2,11 +2,13 @@ import Link from "next/link";
 
 import type { DosenSesi } from "@/lib/auth";
 
+import { LogoBakrie } from "./LogoBakrie";
 import { TombolKeluar } from "./TombolKeluar";
 
 /**
- * Header area dosen: brand RemindU, identitas singkat dosen, label Prototipe,
- * dan tombol keluar. Data dosen berasal dari sesi yang sudah diverifikasi.
+ * Header area dosen: logo Universitas Bakrie, brand RemindU, identitas
+ * singkat dosen, label MVP, dan tombol keluar. Data dosen berasal dari sesi
+ * yang sudah diverifikasi.
  */
 export function HeaderDosen({ dosen }: { dosen: DosenSesi }) {
   return (
@@ -16,12 +18,7 @@ export function HeaderDosen({ dosen }: { dosen: DosenSesi }) {
           href="/dosen"
           className="flex min-w-0 items-center gap-3 rounded-kontrol focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-kartu bg-white text-lg font-extrabold leading-none text-bakrie-primer"
-          >
-            R
-          </span>
+          <LogoBakrie />
           <span className="min-w-0 leading-tight">
             <span className="block text-lg font-bold tracking-tight">
               RemindU
@@ -42,7 +39,7 @@ export function HeaderDosen({ dosen }: { dosen: DosenSesi }) {
             </p>
           </div>
           <span className="shrink-0 rounded-kontrol border border-white/50 bg-white/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
-            Prototipe
+            MVP
           </span>
           <TombolKeluar />
         </div>

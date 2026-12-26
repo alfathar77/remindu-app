@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
+import { LogoBakrie } from "@/components/LogoBakrie";
 import { getPeranSesiValid } from "@/lib/auth";
 
 import { FormLogin } from "./form-login";
@@ -39,12 +40,7 @@ export default function LoginPage() {
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-kartu bg-white text-xl font-extrabold leading-none text-bakrie-primer"
-            >
-              R
-            </span>
+            <LogoBakrie />
             <div className="leading-tight">
               <p className="text-xl font-bold tracking-tight">RemindU</p>
               <p className="text-xs text-white/85">
@@ -52,7 +48,7 @@ export default function LoginPage() {
               </p>
             </div>
             <span className="ml-1 shrink-0 rounded-kontrol border border-white/50 bg-white/10 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-              Prototipe
+              MVP
             </span>
           </div>
 
@@ -60,7 +56,7 @@ export default function LoginPage() {
             Tugas kuliah lebih terkendali, tenggat tidak lagi terlewat.
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
-            Prototipe aplikasi e-learning mahasiswa dengan data simulasi. Masuk
+            MVP aplikasi e-learning mahasiswa dengan data simulasi. Masuk
             memakai akun dummy untuk membuka ruang mahasiswa atau ruang dosen.
           </p>
 
@@ -84,7 +80,7 @@ export default function LoginPage() {
                 aria-hidden="true"
                 className="mt-1.5 h-2 w-2 shrink-0 bg-modul-hijau"
               />
-              Data simulasi untuk prototipe, bukan data mahasiswa asli.
+              Data simulasi untuk MVP, bukan data mahasiswa asli.
             </li>
           </ul>
         </div>

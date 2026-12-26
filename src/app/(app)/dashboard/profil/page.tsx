@@ -69,7 +69,7 @@ async function IsiProfil() {
     <div className="space-y-7">
       <header className="max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-bakrie-primer">
-          Akun mahasiswa · Prototipe
+          Akun mahasiswa · MVP
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-tinta sm:text-3xl">
           Profil

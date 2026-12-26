@@ -1,6 +1,6 @@
-# RemindU — Prototipe
+# RemindU — MVP
 
-Aplikasi web e-learning mahasiswa (prototipe tugas kuliah, **data simulasi**) dengan
+Aplikasi web e-learning mahasiswa (MVP proyek tugas kuliah, **data simulasi**) dengan
 pengingat tugas. Bukan portal resmi Universitas Bakrie.
 
 - Stack: Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Neon Postgres + Drizzle ORM
@@ -8,12 +8,15 @@ pengingat tugas. Bukan portal resmi Universitas Bakrie.
 - Database: schema `remindu`, tabel asli `kelas`, `tugas`, `penugasan`, `pengingat`,
   `pengumpulan`, `masukan` (sudah terisi; **tidak** dibuat ulang oleh aplikasi)
 
-> Status: **Tahap 7 selesai** — persiapan produksi & panduan deploy ke Vercel Hobby:
-> konfigurasi build, region `sin1`, cron harian, header keamanan, daftar Environment
-> Variables Vercel, langkah push ke GitHub, `setWebhook` Telegram, serta cara verifikasi
-> cron pengingat dan akun demo di URL produksi. Tahap 1–6 (autentikasi, data dummy,
-> dashboard/daftar/detail tugas, pengingat otomatis H-3/H-1 + Telegram, landing page,
-> ruang dosen, unggah tugas) tetap berjalan seperti sebelumnya.
+> Status: **Tahap 8 selesai** — tombol **Jalankan Pengingat Sekarang** di ruang dosen
+> (`/dosen`) untuk memicu siklus pengingat H-3/H-1 + Telegram secara manual lewat Server
+> Action khusus sesi dosen, lengkap dengan ringkasan hasilnya, sehingga demo tidak perlu
+> menunggu cron Vercel Hobby yang hanya berjalan sekali sehari. Tahap 1–7 (autentikasi,
+> data dummy, dashboard/daftar/detail tugas, pengingat otomatis H-3/H-1 + Telegram,
+> landing page, ruang dosen, unggah tugas, kesiapan & panduan deploy Vercel) tetap
+> berjalan seperti sebelumnya. Revisi tampilan terakhir: logo huruf "R" diganti **Logo
+> Universitas Bakrie** (`public/Bakrie University.png`) di semua header/brand dan
+> favicon tab browser, serta seluruh label tahap sebelumnya diganti **"MVP"**.
 
 ## Menjalankan secara lokal
 
@@ -62,7 +65,7 @@ Tampilan waktu selalu diformat ke `Asia/Jakarta`.
 | `/dashboard/tugas` | wajib login mahasiswa | Daftar seluruh tugas terbit milik mahasiswa login. Chip filter status (`?status=semua\|belum\|mendesak\|lewat\|selesai`), filter mata kuliah (`?mk=MKxxx`), pencarian (`?q=`: judul, jenis, kode/nama MK; tanpa membedakan huruf besar-kecil). |
 | `/dashboard/tugas/[idPenugasan]` | wajib login mahasiswa | Detail tugas milik mahasiswa login yang sudah terbit: status pengumpulan, rincian tugas, **form unggah berkas** (bila belum ada `Berhasil` as-of `now`), riwayat percobaan pengumpulan + metadata berkas as-of `now`, dan riwayat pengingat H-3/H-1 beserta status kanal dalam aplikasi & Telegram (tanpa `chat_id`). Bukan milik akun / belum terbit / data uji / ID tidak valid → halaman 404 "Tugas tidak ditemukan". |
 | `/dashboard/profil` | wajib login mahasiswa | Identitas mahasiswa dan pengelolaan tautan Telegram: status tautan, **Buat kode tautan** sekali pakai (berlaku 15 menit), tombol deep link (bila `TELEGRAM_BOT_USERNAME` diisi), dan **Putuskan tautan**. `chat_id` tidak pernah ditampilkan. |
-| `/dosen` | wajib login dosen | Ruang dosen: form **Terbitkan tugas baru** (kelas ampu → MK kelas → jenis → judul → tenggat WIB → estimasi) dan daftar tugas yang diterbitkan beserta jumlah mahasiswa & jumlah sudah mengumpulkan as-of `now`. Sesi mahasiswa dialihkan ke `/dashboard`. |
+| `/dosen` | wajib login dosen | Ruang dosen: kartu **Pengingat otomatis H-3/H-1** dengan tombol **Jalankan Pengingat Sekarang** (Tahap 8; memicu satu siklus pengingat manual dan menampilkan ringkasan H-3/H-1 baru + Telegram terkirim/dilewati), form **Terbitkan tugas baru** (kelas ampu → MK kelas → jenis → judul → tenggat WIB → estimasi), dan daftar tugas yang diterbitkan beserta jumlah mahasiswa & jumlah sudah mengumpulkan as-of `now`. Sesi mahasiswa dialihkan ke `/dashboard`. |
 | `/` | publik | Landing page statis (selalu tampil walau ada cookie sesi) dengan tombol **Masuk** → `/login`. |
 | `/cek-koneksi` | publik | Diagnostik database dan waktu. |
 
@@ -354,12 +357,17 @@ Semua memakai sandi `RemindU-Demo-2026`:
 
 ### Landing page & login
 
-- `/` adalah landing page statis (build: `○` Static) berisi header + tombol **Masuk**
+- `/` adalah landing page statis (build: `○` Static) berisi header dengan logo
+  Universitas Bakrie + tombol **Masuk**
   → `/login`, hero, ilustrasi pengingat H-3/H-1, 4 fitur, 3 langkah, daftar akun demo
   mahasiswa & dosen, dan footer. Tetap tampil walau pengunjung sudah punya cookie sesi.
 - `/login` menampilkan form masuk + daftar akun demo (3 mahasiswa + 3 dosen) dan tautan
   kembali ke `/`. Login berhasil mengarahkan mahasiswa ke `/dashboard` dan dosen ke
   `/dosen`; `PanelLogin` juga mengarahkan sesi valid sesuai perannya.
+- Semua header (publik, mahasiswa, dosen, skeleton memuat sesi) memakai komponen logo
+  bersama `src/components/LogoBakrie.tsx` (membaca `public/Bakrie University.png`);
+  favicon tab browser diatur lewat `metadata.icons` di `src/app/layout.tsx` ke berkas
+  yang sama, dan `src/app/icon.svg` (ikon "R" lama) sudah dihapus.
 
 ### Ruang dosen (`/dosen`)
 
@@ -553,16 +561,17 @@ Pilih salah satu sebelum deploy (boleh diubah nanti + Redeploy):
 
 | Mode | Nilai `APP_NOW` | Perilaku |
 |---|---|---|
-| **Demo** (disarankan untuk prototipe/presentasi) | `2026-10-15T08:00:00+07:00` | Tampilan & status sama dengan demo lokal: `mhs067@remindu.test` melihat `B0001-04` sudah dikumpulkan dengan berkas dan pengingat H-1 `A004535` (tenggat 16 Okt 2026, 08.00 WIB); dosen melihat `B0001` "1 dari 21". Karena jam dibekukan, sesi login (8 jam) dan kode tautan Telegram (15 menit) **tidak kedaluwarsa oleh jam nyata**; cron memakai 15 Okt 2026 08.00 WIB sebagai "sekarang" sehingga hasilnya 0 notifikasi baru berulang selama tidak ada tugas baru di jendela H-3/H-1. |
+| **Demo** (disarankan untuk MVP/presentasi) | `2026-10-15T08:00:00+07:00` | Tampilan & status sama dengan demo lokal: `mhs067@remindu.test` melihat `B0001-04` sudah dikumpulkan dengan berkas dan pengingat H-1 `A004535` (tenggat 16 Okt 2026, 08.00 WIB); dosen melihat `B0001` "1 dari 21". Karena jam dibekukan, sesi login (8 jam) dan kode tautan Telegram (15 menit) **tidak kedaluwarsa oleh jam nyata**; cron memakai 15 Okt 2026 08.00 WIB sebagai "sekarang" sehingga hasilnya 0 notifikasi baru berulang selama tidak ada tugas baru di jendela H-3/H-1. |
 | **Jam nyata** | kosong | Sesi & kode kedaluwarsa normal dan cron mengikuti tanggal nyata. Semua tugas simulasi lama (tenggat Okt 2026) tampil **lewat tenggat**; untuk menguji pengingat/Telegram, terbitkan tugas baru dari `/dosen` dengan tenggat 1–3 hari ke depan. |
 
 - **Uji Telegram end-to-end dalam mode demo:** tautkan akun di `/dashboard/profil`, lalu
   masuk sebagai `dosen.data@remindu.test`, terbitkan tugas untuk kelas yang memuat akun
   tersebut (mis. K04 untuk `mhs067`) dengan tenggat dalam jendela H-3 atau H-1 relatif
   terhadap 15 Okt 2026 08.00 WIB — mis. `2026-10-17T12:00` WIB (H-3) atau
-  `2026-10-16T07:00` WIB (H-1) — lalu jalankan cron manual (langkah 5b). Pengingat
-  masuk ke akun tertaut dan pesan Telegram terkirim. Notifikasi yang dibuat bersifat
-  permanen (kunci anti-duplikat).
+  `2026-10-16T07:00` WIB (H-1) — lalu jalankan cron manual (langkah 5b) atau klik
+  tombol **Jalankan Pengingat Sekarang** di `/dosen` (Tahap 8). Pengingat masuk ke akun
+  tertaut dan pesan Telegram terkirim. Notifikasi yang dibuat bersifat permanen (kunci
+  anti-duplikat).
 - Masa berlaku sesi, kode tautan Telegram, dan jendela cron semuanya dihitung dari
   `APP_NOW`. Setelah mengubah `APP_NOW` (lokal maupun Vercel + Redeploy), login ulang;
   bila waktu dimundurkan, kode tautan lama yang belum terpakai bisa kembali valid.
@@ -663,7 +672,8 @@ Invoke-RestMethod -Uri "$domain/api/cron/pengingat" -Headers @{ Authorization = 
 
 **c. Uji positif (opsional, sekaligus uji Telegram):** ikuti langkah "Uji Telegram
 end-to-end dalam mode demo" di atas (atau, di mode jam nyata, terbitkan tugas dengan
-tenggat 1–3 hari ke depan), lalu jalankan ulang perintah (2). Ringkasan menampilkan
+tenggat 1–3 hari ke depan), lalu jalankan ulang perintah (2) atau klik tombol
+**Jalankan Pengingat Sekarang** di `/dosen` (Tahap 8). Ringkasan menampilkan
 `totalNotifikasiBaru` > 0 dan `telegram.terkirim` > 0 bila akun tertaut, dan pesan masuk
 ke chat Telegram mahasiswa. Cron berikutnya kembali `0` untuk pasangan penugasan–jenis
 yang sama.
@@ -685,6 +695,65 @@ yang sama.
   dan seed sudah diterapkan ke Neon dari lokal. Skema tidak diubah saat build/deploy.
 - **Rahasia:** jangan pernah menempelkan isi `.env.local`, token bot, `CRON_SECRET`,
   `TELEGRAM_WEBHOOK_SECRET`, atau `chat_id` di chat, log, issue, maupun screenshot.
+
+## Tahap 8 — Tombol picu pengingat manual di ruang dosen
+
+Cron Vercel Hobby hanya berjalan sekali sehari, sedangkan demo presentasi butuh
+pengingat yang langsung diproses. Halaman `/dosen` kini memiliki kartu **Pengingat
+otomatis H-3/H-1** (badge **Alat demo**) berisi tombol **Jalankan Pengingat Sekarang**
+yang memicu satu siklus pengingat yang sama dengan cron tanpa menunggu jadwal. Tidak ada
+perubahan skema database atau file migrasi pada tahap ini.
+
+### Cara kerja
+
+- **Server Action `picuPengingatManual`** (`src/app/dosen/actions.ts`):
+  - Diawali `wajibDosen()` — tanpa sesi dialihkan ke `/login`, sesi mahasiswa dialihkan
+    ke `/dashboard` (pemeriksaan yang sama juga menjaga halaman `/dosen`). Pemanggilan
+    langsung endpoint Server Action dengan cookie mahasiswa tetap ditolak
+    (`x-action-redirect: /dashboard`) tanpa menjalankan siklus.
+  - Membaca waktu dari `getNow()` (menghormati `APP_NOW`), lalu memanggil
+    `jalankanSiklusPengingat(now)` dari `src/lib/notifikasi/orkestrator.ts` — siklus
+    yang sama dengan `GET/POST /api/cron/pengingat`. **Tidak** memakai atau mengirim
+    `CRON_SECRET` ke klien; rahasia tetap hanya di server.
+  - Idempoten & aman dipanggil berulang/bersamaan: notifikasi memakai
+    `ON CONFLICT (id_penugasan, jenis) DO NOTHING` dan outbox Telegram diklaim atomik.
+    Siklus mencakup seluruh mahasiswa (bukan hanya kelas dosen yang menekan tombol).
+  - Setelah selesai: `revalidatePath("/dosen")` dan `revalidatePath("/dashboard", "layout")`.
+  - Galat waktu (`APP_NOW` tidak valid) atau galat server ditangkap, dicatat aman di log
+    server, dan dikembalikan sebagai pesan generik di halaman.
+- **Ringkasan hasil** ditampilkan langsung di kartu (komponen klien `TombolPicuPengingat`
+  dengan `useActionState`):
+  - empat angka utama: **Notifikasi H-3 baru**, **Notifikasi H-1 baru**, **Telegram
+    terkirim**, **Telegram dilewati**;
+  - waktu acuan WIB, total notifikasi baru, antrean Telegram diproses/diantrikan/gagal;
+  - keterangan bila tidak ada pengingat baru (idempoten), tidak ada penerima Telegram
+    tertaut, atau ada pesan Telegram dilewati.
+  - Tombol dinonaktifkan dan berubah menjadi "Menjalankan siklus pengingat…" selama
+    proses berjalan.
+- Tidak memerlukan Environment Variable baru di Vercel: memakai env server yang sudah
+  ada (`DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `APP_NOW`, dll.).
+  Setelah push ke GitHub dan Vercel otomatis melakukan redeploy, tombol langsung tersedia
+  di `/dosen`.
+
+File utama: `src/app/dosen/{actions.ts,status.ts,tombol-picu-pengingat.tsx,page.tsx}`.
+
+### Uji cepat Tahap 8
+
+1. Masuk sebagai dosen (mis. `dosen.data@remindu.test` / `RemindU-Demo-2026`); di
+   `/dosen` tampil kartu **Pengingat otomatis H-3/H-1** di atas form terbitkan tugas.
+2. Klik **Jalankan Pengingat Sekarang**. Pada data saat ini + `APP_NOW` demo
+   (`2026-10-15T08:00:00+07:00`) hasilnya: H-3 baru `0`, H-1 baru `0`, Telegram terkirim
+   `0`, dilewati `0`, total notifikasi baru `0`, antrean Telegram diproses `0` dengan
+   keterangan idempoten. Klik ulang tetap `0` (tidak ada notifikasi atau pesan ganda).
+3. Uji pengingat baru + Telegram: tautkan akun Telegram mahasiswa di `/dashboard/profil`,
+   lalu terbitkan tugas untuk kelasnya dengan tenggat dalam jendela H-3
+   (`24 jam < sisa <= 72 jam` dari `APP_NOW`) atau H-1 (`0 < sisa <= 24 jam`), mis.
+   `2026-10-17T12:00` WIB untuk H-3. Klik **Jalankan Pengingat Sekarang** → angka
+   notifikasi baru bertambah (21 untuk satu kelas), akun tertaut menerima pesan Telegram
+   (`Telegram terkirim` bertambah), dan klik berikutnya kembali `0` untuk pasangan
+   penugasan–jenis tersebut. Notifikasi yang dibuat bersifat permanen (anti-duplikat).
+4. Uji hak akses: tanpa login `/dosen` → `/login`; login mahasiswa lalu buka `/dosen` →
+   dialihkan ke `/dashboard` dan kartu pengingat tidak tampil.
 
 ## Skrip
 
