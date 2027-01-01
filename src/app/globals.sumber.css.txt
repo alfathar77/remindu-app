@@ -1,0 +1,57 @@
+@import "tailwindcss" source("../");
+
+/*
+ * Design token RemindU — palet Bakrie (mengikuti portal Bakrie Information Gateway 2.0).
+ * Semua warna dipakai lewat utility Tailwind, mis. bg-bakrie-primer, text-modul-biru.
+ */
+@theme {
+  /* Primer & header */
+  --color-bakrie-primer: #b42022;
+  --color-bakrie-primer-gelap: #901a1b;
+  --color-bakrie-maroon: #750e21;
+  --color-bakrie-latar-login: #300204;
+  --color-bakrie-latar: #f9f9f9;
+  --color-bakrie-panel: #eeeeee;
+
+  /* Aksen kartu modul */
+  --color-modul-biru: #14b7d9;
+  --color-modul-oranye: #ff9d50;
+  --color-modul-kuning: #ffb534;
+  --color-modul-hijau: #68bb59;
+  --color-modul-merah: #ce1212;
+  --color-modul-crimson: #c80036;
+
+  /* Netral teks & garis */
+  --color-tinta: #1f1f1f;
+  --color-tinta-lembut: #555555;
+  --color-garis: #d9d9d9;
+
+  /* Sudut hampir tajam */
+  --radius-kartu: 2px;
+  --radius-kontrol: 2px;
+
+  --shadow-kartu:
+    0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.08);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-bakrie-latar);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bakrie-primer);
+  outline-offset: 2px;
+}
