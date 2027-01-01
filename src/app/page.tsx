@@ -105,7 +105,7 @@ export default function Home() {
                 MVP · Data simulasi
               </p>
               <h1 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                Kumpulkan tugas tepat waktu, tenggat tidak lagi terlewat.
+                TEST PUSH DEPLOY VERCEL
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                 RemindU adalah MVP aplikasi e-learning mahasiswa:
